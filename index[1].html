@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the site fit properly on mobile phones (responsive design) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urban Uday Kirana Store | Gokhale Nagar, Pune</title>
+
+  <!-- Two free Google fonts: Baloo 2 for headings, Nunito for normal text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+/* ===== Colours (taken from the store signboard) =====
+   Variables let us change a colour in ONE place. */
+:root {
+  --red: #D7191F;
+  --dark-red: #A91117;
+  --yellow: #FFD21F;
+  --cream: #FFF0A3;
+  --line: #F0D55A;
+  --green: #1E8E3E;
+  --ink: #2B1B17;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Nunito", Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  background: var(--cream);
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+  font-family: "Baloo 2", Arial, sans-serif;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+/* ===== Header ===== */
+.header {
+  position: sticky;           /* stays at the top while scrolling */
+  top: 0;
+  z-index: 50;
+  background: var(--yellow);
+  border-bottom: 4px solid var(--red);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--red);
+}
+
+.brand-cart {
+  background: var(--red);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+}
+
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-text strong { font-family: "Baloo 2", sans-serif; font-size: 1.6rem; }
+.brand-text small { font-weight: 700; letter-spacing: 1px; }
+
+.nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 20px;
+}
+.nav a:hover { color: var(--red); }
+
+.menu-btn {
+  display: none;               /* hidden on big screens */
+  background: none;
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-size: 1.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ===== Hero: red shopfront with a yellow signboard ===== */
+.hero {
+  background: var(--red);
+  padding: 40px 16px;
+}
+
+.signboard {
+  max-width: 880px;
+  margin: 0 auto;
+  background: var(--yellow);
+  border: 6px solid #fff;
+  outline: 4px solid var(--dark-red);
+  border-radius: 14px;
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.signboard h2 {
+  color: var(--red);
+  font-size: clamp(1.7rem, 4.5vw, 2.6rem);   /* text size adjusts to screen */
+}
+
+.status {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.status.open { color: var(--green); }
+.status.closed { color: var(--red); }
+
+#searchBox {
+  width: 100%;
+  max-width: 560px;
+  padding: 14px 22px;
+  font-size: 1.1rem;
+  font-family: inherit;
+  border: 3px solid var(--red);
+  border-radius: 999px;
+  margin-top: 8px;
+}
+#searchBox:focus { outline: 3px solid var(--dark-red); }
+
+.chips { margin-top: 16px; }
+
+.chip {
+  font-family: inherit;
+  background: #fff;
+  color: var(--red);
+  border: 2px solid var(--red);
+  border-radius: 999px;
+  padding: 8px 16px;
+  margin: 4px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.chip:hover { background: var(--cream); }
+.chip.active { background: var(--red); color: #fff; }
+
+/* ===== Shop layout ===== */
+.shop {
+  display: grid;
+  grid-template-columns: 1fr 320px;     /* items take the space, list is 320px */
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 20px;
+  scroll-margin-top: 70px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+  align-content: start;
+}
+
+/* ===== Item cards ===== */
+.card {
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--red);
+  box-shadow: 0 8px 18px rgba(215, 25, 31, 0.15);
+}
+
+.card-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 8px;
+  background: var(--cream);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+}
+
+.card h3 { font-size: 1.05rem; margin-bottom: 2px; }
+.price { margin: 0 0 6px; font-weight: 700; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.badge.in  { background: #E3F6E8; color: #17692F; }
+.badge.out { background: #FDE3E3; color: var(--dark-red); }
+
+.soldout { opacity: 0.6; }
+
+.add-btn {
+  width: 100%;
+  font-family: inherit;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.add-btn:hover { background: var(--dark-red); }
+.add-btn:disabled { background: #bbb; cursor: not-allowed; }
+
+.not-found {
+  grid-column: 1 / -1;
+  background: #fff;
+  border: 2px dashed var(--red);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+/* ===== My list (looks like a shopping slip) ===== */
+.mylist {
+  background: #fff;
+  border: 3px dashed var(--red);
+  border-radius: 16px;
+  padding: 18px;
+  align-self: start;
+  position: sticky;
+  top: 90px;
+}
+.mylist h3 { color: var(--red); font-size: 1.4rem; }
+.mylist ul { list-style: none; padding: 0; margin: 0 0 10px; }
+
+.mylist li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.mylist li.empty { color: #777; display: block; border: none; }
+
+.qty { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.qty button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  background: #fff;
+  color: var(--red);
+  font-weight: 700;
+  cursor: pointer;
+}
+.qty button:hover { background: var(--red); color: #fff; }
+
+.total { font-weight: 700; margin: 0 0 12px; }
+
+.link-btn {
+  display: block;
+  margin: 10px auto 0;
+  background: none;
+  border: none;
+  color: var(--red);
+  font-family: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ===== General sections ===== */
+.section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  scroll-margin-top: 70px;
+}
+.section h2 { color: var(--red); font-size: 2rem; }
+.about p { max-width: 640px; }   /* keeps lines short and easy to read */
+
+/* ===== Steps ===== */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.step {
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+.step h3 { font-size: 1.2rem; }
+.step p { margin: 0; }
+.num {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--yellow);
+  color: var(--red);
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+/* ===== Contact ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.map {
+  width: 100%;
+  height: 300px;
+  border: 3px solid var(--red);
+  border-radius: 16px;
+}
+
+/* ===== Buttons ===== */
+.button {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  padding: 12px 22px;
+  margin: 8px 8px 0 0;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.2s;
+}
+.button:hover { background: var(--dark-red); }
+.button.green { background: var(--green); }
+.button.green:hover { background: #166d30; }
+.mylist .button { display: block; margin: 0; }
+
+/* ===== Footer ===== */
+footer {
+  background: var(--red);
+  color: #fff;
+  text-align: center;
+  padding: 16px;
+}
+footer p { margin: 0; }
+
+/* ===== Toast message (pops up when an item is added) ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 100;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== Floating list button (only for phones) ===== */
+.fab {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: 80px;
+  background: var(--green);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  z-index: 60;
+}
+
+/* ===== Keyboard focus outline (helps accessibility) ===== */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ===== Phones and small tablets (responsive design) ===== */
+@media (max-width: 800px) {
+  .menu-btn { display: block; }
+
+  /* The menu becomes a dropdown that opens when the button is tapped */
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--yellow);
+    border-bottom: 4px solid var(--red);
+    padding: 8px 20px 16px;
+  }
+  .nav.open { display: block; }
+  .nav a { display: block; margin: 0; padding: 10px 0; }
+
+  .shop { grid-template-columns: 1fr; }
+  .mylist { position: static; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .signboard { padding: 24px 14px; }
+  .fab { display: block; }
+}
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+
+/* ===== Coloured bands (full-width background colours) ===== */
+.band-red, .band-gold {
+  /* the shadow stretches the colour to the screen edges */
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+}
+.band-red  { --band: var(--red);  background: var(--red); }
+.band-gold { --band: #FFD84D;     background: #FFD84D; }
+
+.band-red h2 { color: var(--yellow); }
+.band-red .step { border-color: var(--yellow); }
+
+
+/* ===== Brighter, more colourful storefront theme ===== */
+:root {
+  --red: #e94b5b;
+  --dark-red: #b92f48;
+  --yellow: #ffd166;
+  --cream: #fff3d6;
+  --line: #f2b36d;
+  --green: #218c74;
+  --ink: #263238;
+  --teal: #2a9d8f;
+  --blue: #e0f2fe;
+}
+body {
+  background: linear-gradient(135deg, #fff3d6 0%, #fce7f3 48%, #e0f2fe 100%);
+  background-attachment: fixed;
+}
+.header {
+  background: linear-gradient(90deg, #ffd166, #ffb4a2);
+  border-bottom-color: #e94b5b;
+  box-shadow: 0 3px 14px rgba(65, 40, 40, .12);
+}
+.hero {
+  background: linear-gradient(120deg, #e94b5b, #f08a5d 55%, #f6bd60);
+}
+.signboard {
+  background: linear-gradient(145deg, #fff1a8, #ffe0a3);
+  box-shadow: 0 16px 35px rgba(99, 35, 45, .18);
+}
+.hero-note { margin: 8px auto 4px; max-width: 620px; color: #69413a; font-weight: 700; }
+.catalog-heading { margin: 0 0 16px; }
+.catalog-heading h2 { color: #b92f48; font-size: 1.8rem; }
+.catalog-heading p { margin: 0; color: #5f5960; }
+.card {
+  background: linear-gradient(155deg, #fff 0%, #fff1e6 100%);
+  border: 2px solid #f4b183;
+  box-shadow: 0 5px 14px rgba(80, 55, 50, .07);
+}
+.card:nth-child(4n + 2) { background: linear-gradient(155deg, #fff, #e4f6f1); border-color: #9bd8c8; }
+.card:nth-child(4n + 3) { background: linear-gradient(155deg, #fff, #e8f2ff); border-color: #a9c9f5; }
+.card:nth-child(4n + 4) { background: linear-gradient(155deg, #fff, #fff4c9); border-color: #efd27a; }
+.card-icon { background: linear-gradient(145deg, #ffe3a3, #ffd1dc); }
+.badge.in { background: #d8f3e9; color: #12664f; }
+.badge.out { background: #ffe0e4; color: #a51f3d; }
+.mylist {
+  background: linear-gradient(160deg, #fff8df, #ffe5dc);
+  border: 3px dashed #e98268;
+  box-shadow: 0 8px 22px rgba(80, 55, 50, .10);
+}
+.step { background: linear-gradient(145deg, #fff, #ffe9d6); border-color: #f2b36d; }
+.step:nth-child(2) { background: linear-gradient(145deg, #fff, #e1f5ee); }
+.step:nth-child(3) { background: linear-gradient(145deg, #fff, #e5efff); }
+.about { background: rgba(255,255,255,.58); border-radius: 22px; margin-top: 22px; margin-bottom: 22px; }
+.band-gold { background: linear-gradient(110deg, #ffd166, #ffb4a2); }
+.map { border-color: #e98268; box-shadow: 0 8px 20px rgba(50, 50, 50, .12); }
+.contact-note { color: #8c3e37; font-size: .9rem; font-weight: 700; }
+footer { background: linear-gradient(90deg, #b92f48, #e94b5b, #f08a5d); }
+.button { background: linear-gradient(110deg, #e94b5b, #d83b61); }
+.button.green { background: linear-gradient(110deg, #218c74, #36a88c); }
+.add-btn { background: linear-gradient(110deg, #e94b5b, #d83b61); }
+.add-btn:hover { background: #b92f48; }
+@media (max-width: 800px) {
+  .about { margin-left: 14px; margin-right: 14px; }
+}
+
+
+/* ===== High-visibility colourful theme (final override) ===== */
+html { background: #fff0dc; }
+body {
+  background: linear-gradient(135deg, #ffe0b2 0%, #ffd6e7 48%, #cceee8 100%) !important;
+  background-attachment: fixed;
+}
+.header {
+  background: linear-gradient(90deg, #ffcf56 0%, #ff9b8a 55%, #ffcf9e 100%) !important;
+}
+.hero {
+  background: linear-gradient(120deg, #d93652 0%, #f06b55 52%, #f5a742 100%) !important;
+}
+.signboard {
+  background: linear-gradient(145deg, #fff18b 0%, #ffd28f 100%) !important;
+  border-color: #fff9ed !important;
+}
+.shop {
+  background: rgba(255, 255, 255, .22);
+  border-radius: 24px;
+}
+.catalog-heading h2 { color: #a92345 !important; }
+.card {
+  background: linear-gradient(145deg, #fff7ed 0%, #ffd9cc 100%) !important;
+  border: 2px solid #f19a78 !important;
+}
+.card:nth-child(4n + 2) { background: linear-gradient(145deg, #f1fff9, #bfe9d9) !important; border-color: #67bda5 !important; }
+.card:nth-child(4n + 3) { background: linear-gradient(145deg, #f2f7ff, #c9ddff) !important; border-color: #8bb4ef !important; }
+.card:nth-child(4n + 4) { background: linear-gradient(145deg, #fffce8, #ffe49b) !important; border-color: #e8c15c !important; }
+.mylist {
+  background: linear-gradient(150deg, #fff0b8, #ffd1c7) !important;
+  border: 3px dashed #d85b58 !important;
+}
+.band-red { background: linear-gradient(110deg, #d93652, #f07855) !important; }
+.band-gold { background: linear-gradient(110deg, #ffd166, #ffab91) !important; }
+.step { background: linear-gradient(145deg, #fff2e2, #ffd8c7) !important; }
+.step:nth-child(2) { background: linear-gradient(145deg, #effff8, #c6ebdd) !important; }
+.step:nth-child(3) { background: linear-gradient(145deg, #f0f5ff, #d2e2ff) !important; }
+.about { background: linear-gradient(135deg, #fff4d9, #f8d9e8) !important; }
+footer { background: linear-gradient(90deg, #a92345, #dc4c59, #f07855) !important; }
+
+</style>
+</head>
+<body>
+
+  <!-- ========== HEADER (stays at the top while scrolling) ========== -->
+  <header class="header" id="top">
+    <!-- No logo file yet, so the store name is shown as text -->
+    <a class="brand" href="#top">
+      <span class="brand-cart">🛒</span>
+      <span class="brand-text"><strong>Uday</strong><small>Urban Kirana</small></span>
+    </a>
+
+    <!-- This button only shows on phones. script.js opens and closes the menu. -->
+    <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+
+    <nav id="nav" class="nav">
+      <a href="#shop">Check items</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========== HERO: styled like the store's signboard ========== -->
+    <section class="hero">
+      <div class="signboard">
+        <!-- script.js fills in "Open now" or "Closed now" -->
+        <p id="openStatus" class="status"></p>
+        <h2>Check product availability before visiting the store.</h2>
+        <p class="hero-note">Search an item to see whether it is currently marked in stock or out of stock.</p>
+
+        <input type="text" id="searchBox" placeholder="🔍  Search: rice, milk, soap..." autocomplete="off">
+
+        <!-- Category buttons (script.js makes them work) -->
+        <div class="chips">
+          <button class="chip active" data-category="All">All</button>
+          <button class="chip" data-category="Groceries">🌾 Groceries</button>
+          <button class="chip" data-category="Dairy">🥛 Dairy</button>
+          <button class="chip" data-category="Snacks">🍪 Snacks</button>
+          <button class="chip" data-category="Household">🧼 Household</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SHOP: items on the left, my list on the right ========== -->
+    <section class="shop" id="shop">
+      <div class="catalog-area">
+        <div class="catalog-heading"><h2>Check product availability</h2><p>Choose a category or search for a product.</p></div>
+        <div id="itemGrid" class="grid"></div>
+      </div>
+
+      <aside class="mylist" id="mylist">
+        <h3>My list</h3>
+        <ul id="listItems"></ul>
+        <p id="totalRow" class="total"></p>
+        <a id="sendBtn" class="button green" target="_blank" href="#">Send list on WhatsApp</a>
+        <button id="clearBtn" class="link-btn">Clear list</button>
+      </aside>
+    </section>
+
+    <!-- ========== HOW IT WORKS (this one really is a sequence of steps) ========== -->
+    <section class="section band-red" id="how">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><h3>Search</h3><p>Type the item you need or pick a category.</p></div>
+        <div class="step"><span class="num">2</span><h3>Add to your list</h3><p>Tap Add on every item that is in stock.</p></div>
+        <div class="step"><span class="num">3</span><h3>Send on WhatsApp</h3><p>Your full list goes to the store in one tap.</p></div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="section about" id="about">
+      <h2>About us</h2>
+      <p>
+        Urban Uday Kirana Store is your neighbourhood store in Gokhale Nagar, Pune.
+        Groceries, dairy, snacks and household items are all available under one roof.
+        This website saves you a trip: check what is in stock before you leave home.
+      </p>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section band-gold" id="contact">
+      <h2>Visit or contact us</h2>
+      <div class="contact-grid">
+        <div>
+          <p><strong>Address:</strong> Gokhale Nagar, Pune</p>
+          <p><strong>Opening hours:</strong> Open 24 hours (24/7)</p>
+          <p><strong>Phone / WhatsApp:</strong> <a href="tel:8305756006">8305756006</a></p>
+          <p class="contact-note">Product availability and prices should be checked with the store before visiting.</p>
+        </div>
+        <!-- Google Map showing the area -->
+        <iframe class="map" title="Map of Urban Uday Kirana Store"
+          src="https://www.google.com/maps?q=Urban+Uday+Kirana+Gokhale+Nagar+Pune&output=embed"
+          loading="lazy"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Urban Uday Kirana Store, Gokhale Nagar, Pune</p>
+  </footer>
+
+  <!-- Small message that pops up when an item is added -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Floating list button (phones only) -->
+  <a href="#mylist" class="fab">🛒 <span id="fabCount">0</span></a>
+
+  <script src="script.js"></script>
+</body>
+</html>
